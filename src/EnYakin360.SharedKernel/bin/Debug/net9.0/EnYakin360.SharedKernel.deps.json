@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "EnYakin360.SharedKernel/1.0.0": {
+        "runtime": {
+          "EnYakin360.SharedKernel.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "EnYakin360.SharedKernel/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

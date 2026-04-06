@@ -1,0 +1,133 @@
+@model IEnumerable<ServiceProviderDocument>
+@{
+    ViewData["Title"] = "Belge Onay";
+    ViewData["Page"] = "documents";
+}
+
+<div x-data="docPage()">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90">Belge Onay</h2>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Toplam <span class="font-medium">@Model.Count()</span> belge</p>
+        </div>
+    </div>
+
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1 max-w-md">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" x-model="searchText" placeholder="Sağlayıcı, belge türü ara..." class="h-11 w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800" />
+        </div>
+        <div class="relative z-20">
+            <select x-model="filterStatus" class="h-11 w-full appearance-none rounded-lg border border-gray-300 bg-white bg-none px-4 py-2.5 pr-11 text-sm text-gray-700 shadow-theme-xs focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 dark:focus:border-brand-800">
+                <option value="" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Tüm Durumlar</option>
+                <option value="Pending" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Bekleyen</option>
+                <option value="Approved" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Onaylanmış</option>
+                <option value="Rejected" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Reddedilmiş</option>
+            </select>
+            <span class="pointer-events-none absolute top-1/2 right-4 z-30 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+                <svg class="stroke-current" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.79175 7.396L10.0001 12.6043L15.2084 7.396" stroke="" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+        </div>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]">
+        <div class="max-w-full overflow-x-auto">
+            <table class="min-w-full">
+                <thead>
+                    <tr class="border-b border-gray-100 dark:border-gray-800">
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Sağlayıcı</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Belge Türü</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Dosya</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Son Geçerlilik</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Durum</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Yükleme Tarihi</p></th>
+                        <th class="px-5 py-3 text-right sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">İşlemler</p></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                    @foreach (var doc in Model)
+                    {
+                        <tr x-show="filterRow('@doc.Provider.CompanyName', '@doc.DocumentType.Name', '@doc.Status')" x-transition>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm font-medium text-gray-800 dark:text-white/90">@doc.Provider.CompanyName</p>
+                                <p class="text-xs text-gray-400 mt-0.5">@doc.Provider.User.PhoneNumber</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">@doc.DocumentType.Name</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <a href="@doc.FileUrl" target="_blank" class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400">
+                                    @doc.FileName
+                                </a>
+                                <p class="text-xs text-gray-400 mt-0.5">@((doc.FileSizeBytes / 1024.0).ToString("N0")) KB</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                @if (doc.ExpiryDate.HasValue)
+                                {
+                                    <p class="text-sm @(doc.ExpiryDate.Value < DateTime.UtcNow ? "text-error-500" : "text-gray-500 dark:text-gray-400")">
+                                        @doc.ExpiryDate.Value.ToString("dd.MM.yyyy")
+                                    </p>
+                                }
+                                else
+                                {
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">-</p>
+                                }
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                @if (doc.Status == DocumentStatus.Pending)
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-warning-50 px-2 py-0.5 text-theme-xs font-medium text-warning-700 dark:bg-warning-500/10 dark:text-warning-500">Bekleyen</span>
+                                }
+                                else if (doc.Status == DocumentStatus.Approved)
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-success-50 px-2 py-0.5 text-theme-xs font-medium text-success-700 dark:bg-success-500/10 dark:text-success-500">Onaylanmış</span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-error-50 px-2 py-0.5 text-theme-xs font-medium text-error-700 dark:bg-error-500/10 dark:text-error-500">Reddedilmiş</span>
+                                    @if (!string.IsNullOrEmpty(doc.RejectionReason))
+                                    {
+                                        <p class="text-xs text-error-500 mt-1">@doc.RejectionReason</p>
+                                    }
+                                }
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">@doc.CreatedAt.ToString("dd.MM.yyyy")</p>
+                            </td>
+                            <td class="px-5 py-4 text-right sm:px-6">
+                                @if (doc.Status == DocumentStatus.Pending)
+                                {
+                                    <div class="flex items-center justify-end gap-2">
+                                        <button @@click="approveDoc('@doc.Id')" class="inline-flex items-center justify-center h-8 w-8 rounded-lg text-gray-500 hover:bg-success-50 hover:text-success-500 dark:text-gray-400 dark:hover:bg-success-500/10 dark:hover:text-success-500 transition" title="Onayla">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        </button>
+                                        <button @@click="rejectDoc('@doc.Id')" class="inline-flex items-center justify-center h-8 w-8 rounded-lg text-gray-500 hover:bg-error-50 hover:text-error-500 dark:text-gray-400 dark:hover:bg-error-500/10 dark:hover:text-error-500 transition" title="Reddet">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                        </button>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="flex justify-center gap-2 mt-6">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <a href="@Url.Action("Index", new { page = i, status = ViewBag.Status })"
+                   class="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium transition @(ViewBag.CurrentPage == i ? "bg-brand-500 text-white" : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 dark:bg-white/[0.03] dark:text-gray-400 dark:border-gray-700")">
+                    @i
+                </a>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script src="~/js/pages/documents.js"></script>
+}

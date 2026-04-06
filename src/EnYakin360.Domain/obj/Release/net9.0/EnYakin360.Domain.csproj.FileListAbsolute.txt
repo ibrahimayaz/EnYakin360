@@ -1,0 +1,12 @@
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\bin\Release\net9.0\EnYakin360.Domain.deps.json
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\bin\Release\net9.0\EnYakin360.Domain.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\bin\Release\net9.0\EnYakin360.Domain.pdb
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.csproj.AssemblyReference.cache
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.AssemblyInfoInputs.cache
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.AssemblyInfo.cs
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.csproj.CoreCompileInputs.cache
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\refint\EnYakin360.Domain.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\EnYakin360.Domain.pdb
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.Domain\obj\Release\net9.0\ref\EnYakin360.Domain.dll

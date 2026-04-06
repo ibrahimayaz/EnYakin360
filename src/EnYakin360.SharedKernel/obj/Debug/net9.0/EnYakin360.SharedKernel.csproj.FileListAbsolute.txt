@@ -1,0 +1,14 @@
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\bin\Debug\net9.0\EnYakin360.SharedKernel.deps.json
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\bin\Debug\net9.0\EnYakin360.SharedKernel.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\bin\Debug\net9.0\EnYakin360.SharedKernel.pdb
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\EnYakin360.SharedKernel.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\EnYakin360.SharedKernel.AssemblyInfoInputs.cache
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\EnYakin360.SharedKernel.AssemblyInfo.cs
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\EnYakin360.SharedKernel.csproj.CoreCompileInputs.cache
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\EnYakin360.SharedKernel.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\refint\EnYakin360.SharedKernel.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\EnYakin360.SharedKernel.pdb
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.SharedKernel\obj\Debug\net9.0\ref\EnYakin360.SharedKernel.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.AdminPanel\obj\temp_build\EnYakin360.SharedKernel.deps.json
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.AdminPanel\obj\temp_build\EnYakin360.SharedKernel.dll
+C:\Users\PC\Desktop\EnYakin360\src\EnYakin360.AdminPanel\obj\temp_build\EnYakin360.SharedKernel.pdb

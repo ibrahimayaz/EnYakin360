@@ -1,0 +1,158 @@
+@model IEnumerable<CallCenterDispatch>
+@{
+    ViewData["Title"] = "Çağrı Merkezi";
+    ViewData["Page"] = "callcenter";
+}
+
+<div x-data="dispatchPage()">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90">Çağrı Merkezi</h2>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Toplam <span class="font-medium">@Model.Count()</span> çağrı</p>
+        </div>
+    </div>
+
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1 max-w-md">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" x-model="searchText" placeholder="Müşteri, telefon, kategori ara..." class="h-11 w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800" />
+        </div>
+        <div class="relative z-20">
+            <select x-model="filterStatus" class="h-11 w-full appearance-none rounded-lg border border-gray-300 bg-white bg-none px-4 py-2.5 pr-11 text-sm text-gray-700 shadow-theme-xs focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 dark:focus:border-brand-800">
+                <option value="" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Tüm Durumlar</option>
+                <option value="Pending" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Bekleyen</option>
+                <option value="Assigned" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Atandı</option>
+                <option value="Completed" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">Tamamlandı</option>
+                <option value="Cancelled" class="text-gray-700 dark:bg-gray-900 dark:text-gray-400">İptal Edildi</option>
+            </select>
+            <span class="pointer-events-none absolute top-1/2 right-4 z-30 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+                <svg class="stroke-current" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.79175 7.396L10.0001 12.6043L15.2084 7.396" stroke="" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+        </div>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]">
+        <div class="max-w-full overflow-x-auto">
+            <table class="min-w-full">
+                <thead>
+                    <tr class="border-b border-gray-100 dark:border-gray-800">
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Müşteri</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Kategori</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Konum</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Atanan Sağlayıcı</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Tahmini Varış</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Durum</p></th>
+                        <th class="px-5 py-3 text-left sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">Tarih</p></th>
+                        <th class="px-5 py-3 text-right sm:px-6"><p class="font-medium text-gray-500 text-theme-xs dark:text-gray-400">İşlemler</p></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                    @foreach (var dispatch in Model)
+                    {
+                        <tr x-show="filterRow('@(dispatch.CustomerName ?? "")', '@dispatch.CustomerPhoneNumber', '@dispatch.Category.Name', '@dispatch.Status')" x-transition>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm font-medium text-gray-800 dark:text-white/90">@(dispatch.CustomerName ?? "-")</p>
+                                <p class="text-xs text-gray-400 mt-0.5">@dispatch.CustomerPhoneNumber</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">@dispatch.Category.Name</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">@dispatch.City.Name@(dispatch.District != null ? " / " + dispatch.District.Name : "")</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">@(dispatch.AssignedProvider?.CompanyName ?? "-")</p>
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                @if (dispatch.EstimatedArrivalMinutes.HasValue)
+                                {
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">@dispatch.EstimatedArrivalMinutes dk</p>
+                                }
+                                else
+                                {
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">-</p>
+                                }
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                @if (dispatch.Status == DispatchStatus.Pending)
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-warning-50 px-2 py-0.5 text-theme-xs font-medium text-warning-700 dark:bg-warning-500/10 dark:text-warning-500">Bekleyen</span>
+                                }
+                                else if (dispatch.Status == DispatchStatus.Assigned)
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-brand-50 px-2 py-0.5 text-theme-xs font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-500">Atandı</span>
+                                }
+                                else if (dispatch.Status == DispatchStatus.Completed)
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-success-50 px-2 py-0.5 text-theme-xs font-medium text-success-700 dark:bg-success-500/10 dark:text-success-500">Tamamlandı</span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center rounded-full bg-error-50 px-2 py-0.5 text-theme-xs font-medium text-error-700 dark:bg-error-500/10 dark:text-error-500">İptal Edildi</span>
+                                }
+                            </td>
+                            <td class="px-5 py-4 sm:px-6">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">@dispatch.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+                            </td>
+                            <td class="px-5 py-4 text-right sm:px-6">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button @@click="showDetail('@dispatch.Id')" class="inline-flex items-center justify-center h-8 w-8 rounded-lg text-gray-500 hover:bg-brand-50 hover:text-brand-500 dark:text-gray-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-400 transition" title="Detay">
+                                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    </button>
+                                    @if (dispatch.Status == DispatchStatus.Pending || dispatch.Status == DispatchStatus.Assigned)
+                                    {
+                                        <button @@click="updateStatus('@dispatch.Id')" class="inline-flex items-center justify-center h-8 w-8 rounded-lg text-gray-500 hover:bg-success-50 hover:text-success-500 dark:text-gray-400 dark:hover:bg-success-500/10 dark:hover:text-success-500 transition" title="Durum Güncelle">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="flex justify-center gap-2 mt-6">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <a href="@Url.Action("Index", new { page = i, status = ViewBag.Status })"
+                   class="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium transition @(ViewBag.CurrentPage == i ? "bg-brand-500 text-white" : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 dark:bg-white/[0.03] dark:text-gray-400 dark:border-gray-700")">
+                    @i
+                </a>
+            }
+        </div>
+    }
+
+    <!-- Detail Modal -->
+    <div x-show="detailModal" x-transition class="fixed inset-0 z-99999 flex items-center justify-center p-4" x-cloak>
+        <div class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm" @@click="detailModal=false"></div>
+        <div class="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900" @@click.stop>
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">Çağrı Detayı</h3>
+                <button @@click="detailModal=false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Müşteri:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.customerName || '-'"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Telefon:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.customerPhoneNumber"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Kategori:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.categoryName"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Konum:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.location"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Atanan Sağlayıcı:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.assignedProviderName || '-'"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Tahmini Varış:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.estimatedArrivalMinutes ? detail.estimatedArrivalMinutes + ' dk' : '-'"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Durum:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.status"></span></div>
+                <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Tarih:</span><span class="text-gray-800 dark:text-white/90" x-text="detail.createdAt"></span></div>
+                <div class="pt-2 border-t border-gray-100 dark:border-gray-800">
+                    <span class="text-gray-500 dark:text-gray-400">Açıklama:</span>
+                    <p class="mt-1 text-gray-800 dark:text-white/90" x-text="detail.description || '-'"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/pages/callcenter.js"></script>
+}

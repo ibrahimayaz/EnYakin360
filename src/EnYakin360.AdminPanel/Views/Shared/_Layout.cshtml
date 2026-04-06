@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+    <title>@ViewData["Title"] - EnYakin360 Admin</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link href="~/css/style.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body
+    x-data="{ page: '@(ViewData["Page"] ?? "dashboard")', 'loaded': true, 'darkMode': false, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+    x-init="
+         darkMode = JSON.parse(localStorage.getItem('darkMode'));
+         $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
+    :class="{'dark bg-gray-900': darkMode === true}">
+
+    <!-- Preloader Start -->
+    <div
+        x-show="loaded"
+        x-init="window.addEventListener('DOMContentLoaded', () => {setTimeout(() => loaded = false, 500)})"
+        class="fixed left-0 top-0 z-999999 flex h-screen w-screen items-center justify-center bg-white dark:bg-black">
+        <div class="h-16 w-16 animate-spin rounded-full border-4 border-solid border-brand-500 border-t-transparent"></div>
+    </div>
+    <!-- Preloader End -->
+
+    <!-- Page Wrapper Start -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Start -->
+        <aside
+            :class="sidebarToggle ? 'translate-x-0 lg:w-[90px]' : '-translate-x-full'"
+            class="sidebar fixed left-0 top-0 z-9999 flex h-screen w-[290px] flex-col overflow-y-hidden border-r border-gray-200 bg-white px-5 dark:border-gray-800 dark:bg-black lg:static lg:translate-x-0">
+            <!-- Sidebar Header -->
+            <div
+                :class="sidebarToggle ? 'justify-center' : 'justify-between'"
+                class="flex items-center gap-2 pt-8 sidebar-header pb-7">
+                <a href="@Url.Action("Index", "Dashboard")">
+                    <span class="logo" :class="sidebarToggle ? 'hidden' : ''">
+                        <img class="dark:hidden" src="~/images/logo/logo.svg" alt="Logo" />
+                        <img class="hidden dark:block" src="~/images/logo/logo-dark.svg" alt="Logo" />
+                    </span>
+                    <img class="logo-icon" :class="sidebarToggle ? 'lg:block' : 'hidden'" src="~/images/logo/logo-icon.svg" alt="Logo" />
+                </a>
+            </div>
+
+            <div class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
+                <nav x-data="{selected: $persist('Dashboard')}">
+                    <div>
+                        <h3 class="mb-4 text-xs uppercase leading-[20px] text-gray-400">
+                            <span class="menu-group-title" :class="sidebarToggle ? 'lg:hidden' : ''">MENU</span>
+                            <svg :class="sidebarToggle ? 'lg:block hidden' : 'hidden'" class="mx-auto fill-current menu-group-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M5.99915 10.2451C6.96564 10.2451 7.74915 11.0286 7.74915 11.9951V12.0051C7.74915 12.9716 6.96564 13.7551 5.99915 13.7551C5.03265 13.7551 4.24915 12.9716 4.24915 12.0051V11.9951C4.24915 11.0286 5.03265 10.2451 5.99915 10.2451ZM17.9991 10.2451C18.9656 10.2451 19.7491 11.0286 19.7491 11.9951V12.0051C19.7491 12.9716 18.9656 13.7551 17.9991 13.7551C17.0326 13.7551 16.2491 12.9716 16.2491 12.0051V11.9951C16.2491 11.0286 17.0326 10.2451 17.9991 10.2451ZM13.7491 11.9951C13.7491 11.0286 12.9656 10.2451 11.9991 10.2451C11.0326 10.2451 10.2491 11.0286 10.2491 11.9951V12.0051C10.2491 12.9716 11.0326 13.7551 11.9991 13.7551C12.9656 13.7551 13.7491 12.9716 13.7491 12.0051V11.9951Z" fill="" />
+                            </svg>
+                        </h3>
+
+                        <ul class="flex flex-col gap-4 mb-6">
+                            <!-- Dashboard -->
+                            <li>
+                                <a href="@Url.Action("Index", "Dashboard")"
+                                   class="menu-item group"
+                                   :class="page === 'dashboard' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'dashboard' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 3.25C4.25736 3.25 3.25 4.25736 3.25 5.5V8.99998C3.25 10.2426 4.25736 11.25 5.5 11.25H9C10.2426 11.25 11.25 10.2426 11.25 8.99998V5.5C11.25 4.25736 10.2426 3.25 9 3.25H5.5ZM4.75 5.5C4.75 5.08579 5.08579 4.75 5.5 4.75H9C9.41421 4.75 9.75 5.08579 9.75 5.5V8.99998C9.75 9.41419 9.41421 9.74998 9 9.74998H5.5C5.08579 9.74998 4.75 9.41419 4.75 8.99998V5.5ZM5.5 12.75C4.25736 12.75 3.25 13.7574 3.25 15V18.5C3.25 19.7426 4.25736 20.75 5.5 20.75H9C10.2426 20.75 11.25 19.7427 11.25 18.5V15C11.25 13.7574 10.2426 12.75 9 12.75H5.5ZM4.75 15C4.75 14.5858 5.08579 14.25 5.5 14.25H9C9.41421 14.25 9.75 14.5858 9.75 15V18.5C9.75 18.9142 9.41421 19.25 9 19.25H5.5C5.08579 19.25 4.75 18.9142 4.75 18.5V15ZM12.75 5.5C12.75 4.25736 13.7574 3.25 15 3.25H18.5C19.7426 3.25 20.75 4.25736 20.75 5.5V8.99998C20.75 10.2426 19.7426 11.25 18.5 11.25H15C13.7574 11.25 12.75 10.2426 12.75 8.99998V5.5ZM15 4.75C14.5858 4.75 14.25 5.08579 14.25 5.5V8.99998C14.25 9.41419 14.5858 9.74998 15 9.74998H18.5C18.9142 9.74998 19.25 9.41419 19.25 8.99998V5.5C19.25 5.08579 18.9142 4.75 18.5 4.75H15ZM15 12.75C13.7574 12.75 12.75 13.7574 12.75 15V18.5C12.75 19.7426 13.7574 20.75 15 20.75H18.5C19.7426 20.75 20.75 19.7427 20.75 18.5V15C20.75 13.7574 19.7426 12.75 18.5 12.75H15ZM14.25 15C14.25 14.5858 14.5858 14.25 15 14.25H18.5C18.9142 14.25 19.25 14.5858 19.25 15V18.5C19.25 18.9142 18.9142 19.25 18.5 19.25H15C14.5858 19.25 14.25 18.9142 14.25 18.5V15Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Dashboard</span>
+                                </a>
+                            </li>
+
+                            <!-- Sağlayıcılar -->
+                            <li>
+                                <a href="@Url.Action("Index", "Providers")"
+                                   class="menu-item group"
+                                   :class="page === 'providers' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'providers' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.80443 5.60156C7.59109 5.60156 6.60749 6.58517 6.60749 7.79851C6.60749 9.01185 7.59109 9.99545 8.80443 9.99545C10.0178 9.99545 11.0014 9.01185 11.0014 7.79851C11.0014 6.58517 10.0178 5.60156 8.80443 5.60156ZM5.10749 7.79851C5.10749 5.75674 6.76267 4.10156 8.80443 4.10156C10.8462 4.10156 12.5014 5.75674 12.5014 7.79851C12.5014 9.84027 10.8462 11.4955 8.80443 11.4955C6.76267 11.4955 5.10749 9.84027 5.10749 7.79851ZM4.86252 15.3208C4.08769 16.0881 3.70377 17.0608 3.51705 17.8611C3.48384 18.0034 3.5211 18.1175 3.60712 18.2112C3.70161 18.3141 3.86659 18.3987 4.07591 18.3987H13.4249C13.6343 18.3987 13.7992 18.3141 13.8937 18.2112C13.9797 18.1175 14.017 18.0034 13.9838 17.8611C13.7971 17.0608 13.4132 16.0881 12.6383 15.3208C11.8821 14.572 10.6899 13.955 8.75042 13.955C6.81096 13.955 5.61877 14.572 4.86252 15.3208ZM3.8071 14.2549C4.87163 13.2009 6.45602 12.455 8.75042 12.455C11.0448 12.455 12.6292 13.2009 13.6937 14.2549C14.7397 15.2906 15.2207 16.5607 15.4446 17.5202C15.7658 18.8971 14.6071 19.8987 13.4249 19.8987H4.07591C2.89369 19.8987 1.73504 18.8971 2.05628 17.5202C2.28015 16.5607 2.76117 15.2906 3.8071 14.2549ZM15.3042 11.4955C14.4702 11.4955 13.7006 11.2193 13.0821 10.7533C13.3742 10.3314 13.6054 9.86419 13.7632 9.36432C14.1597 9.75463 14.7039 9.99545 15.3042 9.99545C16.5176 9.99545 17.5012 9.01185 17.5012 7.79851C17.5012 6.58517 16.5176 5.60156 15.3042 5.60156C14.7039 5.60156 14.1597 5.84239 13.7632 6.23271C13.6054 5.73284 13.3741 5.26561 13.082 4.84371C13.7006 4.37777 14.4702 4.10156 15.3042 4.10156C17.346 4.10156 19.0012 5.75674 19.0012 7.79851C19.0012 9.84027 17.346 11.4955 15.3042 11.4955ZM19.9248 19.8987H16.3901C16.7014 19.4736 16.9159 18.969 16.9827 18.3987H19.9248C20.1341 18.3987 20.2991 18.3141 20.3936 18.2112C20.4796 18.1175 20.5169 18.0034 20.4837 17.861C20.2969 17.0607 19.913 16.088 19.1382 15.3208C18.4047 14.5945 17.261 13.9921 15.4231 13.9566C15.2232 13.6945 14.9995 13.437 14.7491 13.1891C14.5144 12.9566 14.262 12.7384 13.9916 12.5362C14.3853 12.4831 14.8044 12.4549 15.2503 12.4549C17.5447 12.4549 19.1291 13.2008 20.1936 14.2549C21.2395 15.2906 21.7206 16.5607 21.9444 17.5202C22.2657 18.8971 21.107 19.8987 19.9248 19.8987Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Sağlayıcılar</span>
+                                </a>
+                            </li>
+
+                            <!-- Şikayetler -->
+                            <li>
+                                <a href="@Url.Action("Index", "Complaints")"
+                                   class="menu-item group"
+                                   :class="page === 'complaints' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'complaints' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 3.25C4.25736 3.25 3.25 4.25736 3.25 5.5V18.5C3.25 19.7426 4.25736 20.75 5.5 20.75H18.5001C19.7427 20.75 20.7501 19.7426 20.7501 18.5V5.5C20.7501 4.25736 19.7427 3.25 18.5001 3.25H5.5ZM4.75 5.5C4.75 5.08579 5.08579 4.75 5.5 4.75H18.5001C18.9143 4.75 19.2501 5.08579 19.2501 5.5V18.5C19.2501 18.9142 18.9143 19.25 18.5001 19.25H5.5C5.08579 19.25 4.75 18.9142 4.75 18.5V5.5ZM6.25005 9.7143C6.25005 9.30008 6.58583 8.9643 7.00005 8.9643L17 8.96429C17.4143 8.96429 17.75 9.30008 17.75 9.71429C17.75 10.1285 17.4143 10.4643 17 10.4643L7.00005 10.4643C6.58583 10.4643 6.25005 10.1285 6.25005 9.7143ZM6.25005 14.2857C6.25005 13.8715 6.58583 13.5357 7.00005 13.5357H17C17.4143 13.5357 17.75 13.8715 17.75 14.2857C17.75 14.6999 17.4143 15.0357 17 15.0357H7.00005C6.58583 15.0357 6.25005 14.6999 6.25005 14.2857Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Şikayetler</span>
+                                </a>
+                            </li>
+
+                            <!-- İlanlar -->
+                            <li>
+                                <a href="@Url.Action("Index", "Listings")"
+                                   class="menu-item group"
+                                   :class="page === 'listings' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'listings' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9 3.25C8.58579 3.25 8.25 3.58579 8.25 4V5.25H6C4.75736 5.25 3.75 6.25736 3.75 7.5V18.5C3.75 19.7426 4.75736 20.75 6 20.75H18C19.2426 20.75 20.25 19.7426 20.25 18.5V7.5C20.25 6.25736 19.2426 5.25 18 5.25H15.75V4C15.75 3.58579 15.4142 3.25 15 3.25H9ZM14.25 5.25V4.75H9.75V5.25H14.25ZM5.25 7.5C5.25 7.08579 5.58579 6.75 6 6.75H18C18.4142 6.75 18.75 7.08579 18.75 7.5V18.5C18.75 18.9142 18.4142 19.25 18 19.25H6C5.58579 19.25 5.25 18.9142 5.25 18.5V7.5ZM7.25 10C7.25 9.58579 7.58579 9.25 8 9.25H16C16.4142 9.25 16.75 9.58579 16.75 10C16.75 10.4142 16.4142 10.75 16 10.75H8C7.58579 10.75 7.25 10.4142 7.25 10ZM8 12.75C7.58579 12.75 7.25 13.0858 7.25 13.5C7.25 13.9142 7.58579 14.25 8 14.25H12C12.4142 14.25 12.75 13.9142 12.75 13.5C12.75 13.0858 12.4142 12.75 12 12.75H8Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">İlanlar</span>
+                                </a>
+                            </li>
+
+                            <!-- Değerlendirmeler -->
+                            <li>
+                                <a href="@Url.Action("Index", "Reviews")"
+                                   class="menu-item group"
+                                   :class="page === 'reviews' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'reviews' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C11.6277 2.25 11.2944 2.46849 11.1459 2.80388L8.87798 7.92066L3.33204 8.60717C2.96457 8.65269 2.65484 8.91421 2.54773 9.26864C2.44062 9.62308 2.55434 10.0063 2.83659 10.2538L6.93946 13.8652L5.83073 19.3369C5.75679 19.7022 5.90672 20.0763 6.2109 20.2941C6.51508 20.5119 6.91523 20.5321 7.23887 20.3464L12 17.6138L16.7611 20.3464C17.0848 20.5321 17.4849 20.5119 17.7891 20.2941C18.0933 20.0763 18.2432 19.7022 18.1693 19.3369L17.0605 13.8652L21.1634 10.2538C21.4457 10.0063 21.5594 9.62308 21.4523 9.26864C21.3452 8.91421 21.0354 8.65269 20.668 8.60717L15.122 7.92066L12.8541 2.80388C12.7056 2.46849 12.3723 2.25 12 2.25Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Değerlendirmeler</span>
+                                </a>
+                            </li>
+
+                            <!-- Kullanıcılar -->
+                            <li>
+                                <a href="@Url.Action("Index", "Users")"
+                                   class="menu-item group"
+                                   :class="page === 'users' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'users' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.75C10.2051 4.75 8.75 6.20507 8.75 8C8.75 9.79493 10.2051 11.25 12 11.25C13.7949 11.25 15.25 9.79493 15.25 8C15.25 6.20507 13.7949 4.75 12 4.75ZM7.25 8C7.25 5.37665 9.37665 3.25 12 3.25C14.6234 3.25 16.75 5.37665 16.75 8C16.75 10.6234 14.6234 12.75 12 12.75C9.37665 12.75 7.25 10.6234 7.25 8ZM5.18 17.4C4.50157 18.0735 4.17 18.9181 4 19.6481C4.00008 19.8603 4.12694 20.0488 4.31952 20.1259C4.51209 20.2031 4.73199 20.1524 4.87 20H19.13C19.268 20.1524 19.4879 20.2031 19.6805 20.1259C19.8731 20.0488 19.9999 19.8603 20 19.6481C19.83 18.9181 19.4984 18.0735 18.82 17.4C18.1309 16.7166 17.0124 16.1 15.25 15.93V15.75C15.25 15.3358 14.9142 15 14.5 15H9.5C9.08579 15 8.75 15.3358 8.75 15.75V15.93C6.98756 16.1 5.86913 16.7166 5.18 17.4Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Kullanıcılar</span>
+                                </a>
+                            </li>
+
+                            <!-- Çağrı Merkezi -->
+                            <li>
+                                <a href="@Url.Action("Index", "CallCenter")"
+                                   class="menu-item group"
+                                   :class="page === 'callcenter' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'callcenter' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6.62 10.79C8.06 13.62 10.38 15.93 13.21 17.38L15.41 15.18C15.68 14.91 16.08 14.82 16.43 14.94C17.55 15.31 18.76 15.51 20 15.51C20.55 15.51 21 15.96 21 16.51V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Çağrı Merkezi</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <h3 class="mb-4 text-xs uppercase leading-[20px] text-gray-400">
+                            <span class="menu-group-title" :class="sidebarToggle ? 'lg:hidden' : ''">YÖNETİM</span>
+                        </h3>
+                        <ul class="flex flex-col gap-4 mb-6">
+                            <!-- Hizmet Kategorileri -->
+                            <li>
+                                <a href="@Url.Action("Index", "ServiceCategories")"
+                                   class="menu-item group"
+                                   :class="page === 'categories' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'categories' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 3H4C3.45 3 3 3.45 3 4V10C3 10.55 3.45 11 4 11H10C10.55 11 11 10.55 11 10V4C11 3.45 10.55 3 10 3ZM20 3H14C13.45 3 13 3.45 13 4V10C13 10.55 13.45 11 14 11H20C20.55 11 21 10.55 21 10V4C21 3.45 20.55 3 20 3ZM4 13H10C10.55 13 11 13.45 11 14V20C11 20.55 10.55 21 10 21H4C3.45 21 3 20.55 3 20V14C3 13.45 3.45 13 4 13ZM14 13H20C20.55 13 21 13.45 21 14V20C21 20.55 20.55 21 20 21H14C13.45 21 13 20.55 13 20V14C13 13.45 13.45 13 14 13Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Kategoriler</span>
+                                </a>
+                            </li>
+
+                            <!-- Belge Türleri -->
+                            <li>
+                                <a href="@Url.Action("Index", "DocumentTypes")"
+                                   class="menu-item group"
+                                   :class="page === 'documenttypes' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'documenttypes' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.89 22 5.99 22H18C19.1 22 20 21.1 20 20V8L14 2ZM16 12H8V14H16V12ZM16 16H8V18H16V16ZM6 20V4H13V9H18V20H6Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Belge Türleri</span>
+                                </a>
+                            </li>
+
+                            <!-- Belge Onay -->
+                            <li>
+                                <a href="@Url.Action("Index", "Documents")"
+                                   class="menu-item group"
+                                   :class="page === 'documents' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'documents' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M19.5 3.5L18 2L16.5 3.5L15 2L13.5 3.5L12 2L10.5 3.5L9 2L7.5 3.5L6 2V16H3V19C3 20.66 4.34 22 6 22H18C19.66 22 21 20.66 21 19V2L19.5 3.5ZM15 14H8V12H15V14ZM17 10H8V8H17V10ZM18 19C18 19.55 17.55 20 17 20S16 19.55 16 19V18H8V16H19V19Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Belge Onay</span>
+                                </a>
+                            </li>
+
+                            <!-- Abonelik Planları -->
+                            <li>
+                                <a href="@Url.Action("Index", "SubscriptionPlans")"
+                                   class="menu-item group"
+                                   :class="page === 'subscriptionplans' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'subscriptionplans' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Planlar</span>
+                                </a>
+                            </li>
+
+                            <!-- Abonelikler -->
+                            <li>
+                                <a href="@Url.Action("Index", "Subscriptions")"
+                                   class="menu-item group"
+                                   :class="page === 'subscriptions' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'subscriptions' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Abonelikler</span>
+                                </a>
+                            </li>
+
+                            <!-- Faturalar -->
+                            <li>
+                                <a href="@Url.Action("Index", "Invoices")"
+                                   class="menu-item group"
+                                   :class="page === 'invoices' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'invoices' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2H6C4.9 2 4.01 2.9 4.01 4L4 20C4 21.1 4.89 22 5.99 22H18C19.1 22 20 21.1 20 20V8L14 2ZM6 20V4H13V9H18V20H6ZM11 17.5L8 14.5L9.41 13.09L11 14.67L14.59 11.09L16 12.5L11 17.5Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Faturalar</span>
+                                </a>
+                            </li>
+
+                            <!-- İndirim Kodları -->
+                            <li>
+                                <a href="@Url.Action("Index", "DiscountCodes")"
+                                   class="menu-item group"
+                                   :class="page === 'discountcodes' ? 'menu-item-active' : 'menu-item-inactive'">
+                                    <svg :class="page === 'discountcodes' ? 'menu-item-icon-active' : 'menu-item-icon-inactive'" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M21.41 11.58L12.41 2.58C12.05 2.22 11.55 2 11 2H4C2.9 2 2 2.9 2 4V11C2 11.55 2.22 12.05 2.59 12.42L11.59 21.42C11.95 21.78 12.45 22 13 22C13.55 22 14.05 21.78 14.41 21.41L21.41 14.41C21.78 14.05 22 13.55 22 13C22 12.45 21.77 11.94 21.41 11.58ZM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4S7 4.67 7 5.5S6.33 7 5.5 7Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">İndirim Kodları</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Others Group -->
+                    <div>
+                        <h3 class="mb-4 text-xs uppercase leading-[20px] text-gray-400">
+                            <span class="menu-group-title" :class="sidebarToggle ? 'lg:hidden' : ''">DİĞER</span>
+                        </h3>
+                        <ul class="flex flex-col gap-4 mb-6">
+                            <li>
+                                <a href="@Url.Action("Logout", "Account")"
+                                   class="menu-item group menu-item-inactive">
+                                    <svg class="menu-item-icon-inactive" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1007 3.25H18.5C19.7427 3.25 20.75 4.25736 20.75 5.5V18.5C20.75 19.7426 19.7427 20.75 18.5 20.75H15.1007C14.6865 20.75 14.3507 20.4142 14.3507 20C14.3507 19.5858 14.6865 19.25 15.1007 19.25H18.5C18.9142 19.25 19.25 18.9142 19.25 18.5V5.5C19.25 5.08579 18.9142 4.75 18.5 4.75H15.1007C14.6865 4.75 14.3507 4.41421 14.3507 4C14.3507 3.58579 14.6865 3.25 15.1007 3.25ZM10.4697 7.46967C10.7626 7.17678 11.2374 7.17678 11.5303 7.46967L15.5303 11.4697C15.8232 11.7626 15.8232 12.2374 15.5303 12.5303L11.5303 16.5303C11.2374 16.8232 10.7626 16.8232 10.4697 16.5303C10.1768 16.2374 10.1768 15.7626 10.4697 15.4697L13.1893 12.75H3.5C3.08579 12.75 2.75 12.4142 2.75 12C2.75 11.5858 3.08579 11.25 3.5 11.25H13.1893L10.4697 8.53033C10.1768 8.23744 10.1768 7.76256 10.4697 7.46967Z" fill="" />
+                                    </svg>
+                                    <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">Çıkış Yap</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+        <!-- Sidebar End -->
+
+        <!-- Content Area Start -->
+        <div class="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto">
+            <!-- Small Device Overlay -->
+            <div @@click="sidebarToggle = false" :class="sidebarToggle ? 'block lg:hidden' : 'hidden'" class="fixed w-full h-screen z-9 bg-gray-900/50"></div>
+
+            <!-- Header Start -->
+            <header class="sticky top-0 z-99999 flex w-full border-gray-200 bg-white lg:border-b dark:border-gray-800 dark:bg-gray-900">
+                <div class="flex grow flex-col items-center justify-between lg:flex-row lg:px-6">
+                    <div class="flex w-full items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 sm:gap-4 lg:justify-normal lg:border-b-0 lg:px-0 lg:py-4 dark:border-gray-800">
+                        <!-- Hamburger Toggle -->
+                        <button
+                            :class="sidebarToggle ? 'lg:bg-transparent dark:lg:bg-transparent bg-gray-100 dark:bg-gray-800' : ''"
+                            class="z-99999 flex h-10 w-10 items-center justify-center rounded-lg border-gray-200 text-gray-500 lg:h-11 lg:w-11 lg:border dark:border-gray-800 dark:text-gray-400"
+                            @@click.stop="sidebarToggle = !sidebarToggle">
+                            <svg class="hidden fill-current lg:block" width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M0.583252 1C0.583252 0.585788 0.919038 0.25 1.33325 0.25H14.6666C15.0808 0.25 15.4166 0.585786 15.4166 1C15.4166 1.41421 15.0808 1.75 14.6666 1.75L1.33325 1.75C0.919038 1.75 0.583252 1.41422 0.583252 1ZM0.583252 11C0.583252 10.5858 0.919038 10.25 1.33325 10.25L14.6666 10.25C15.0808 10.25 15.4166 10.5858 15.4166 11C15.4166 11.4142 15.0808 11.75 14.6666 11.75L1.33325 11.75C0.919038 11.75 0.583252 11.4142 0.583252 11ZM1.33325 5.25C0.919038 5.25 0.583252 5.58579 0.583252 6C0.583252 6.41421 0.919038 6.75 1.33325 6.75L7.99992 6.75C8.41413 6.75 8.74992 6.41421 8.74992 6C8.74992 5.58579 8.41413 5.25 7.99992 5.25L1.33325 5.25Z" fill="" />
+                            </svg>
+                            <svg :class="sidebarToggle ? 'hidden' : 'block lg:hidden'" class="fill-current lg:hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M3.25 6C3.25 5.58579 3.58579 5.25 4 5.25L20 5.25C20.4142 5.25 20.75 5.58579 20.75 6C20.75 6.41421 20.4142 6.75 20 6.75L4 6.75C3.58579 6.75 3.25 6.41422 3.25 6ZM3.25 18C3.25 17.5858 3.58579 17.25 4 17.25L20 17.25C20.4142 17.25 20.75 17.5858 20.75 18C20.75 18.4142 20.4142 18.75 20 18.75L4 18.75C3.58579 18.75 3.25 18.4142 3.25 18ZM4 11.25C3.58579 11.25 3.25 11.5858 3.25 12C3.25 12.4142 3.58579 12.75 4 12.75L12 12.75C12.4142 12.75 12.75 12.4142 12.75 12C12.75 11.5858 12.4142 11.25 12 11.25L4 11.25Z" fill="" />
+                            </svg>
+                            <svg :class="sidebarToggle ? 'block lg:hidden' : 'hidden'" class="fill-current" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.21967 7.28131C5.92678 6.98841 5.92678 6.51354 6.21967 6.22065C6.51256 5.92775 6.98744 5.92775 7.28033 6.22065L11.999 10.9393L16.7176 6.22078C17.0105 5.92789 17.4854 5.92788 17.7782 6.22078C18.0711 6.51367 18.0711 6.98855 17.7782 7.28144L13.0597 12L17.7782 16.7186C18.0711 17.0115 18.0711 17.4863 17.7782 17.7792C17.4854 18.0721 17.0105 18.0721 16.7176 17.7792L11.999 13.0607L7.28033 17.7794C6.98744 18.0722 6.51256 18.0722 6.21967 17.7794C5.92678 17.4865 5.92678 17.0116 6.21967 16.7187L10.9384 12L6.21967 7.28131Z" fill="" />
+                            </svg>
+                        </button>
+
+                        <!-- Mobile Logo -->
+                        <a href="@Url.Action("Index", "Dashboard")" class="lg:hidden">
+                            <img class="dark:hidden" src="~/images/logo/logo.svg" alt="Logo" />
+                            <img class="hidden dark:block" src="~/images/logo/logo-dark.svg" alt="Logo" />
+                        </a>
+
+                        <div class="lg:hidden"></div>
+                    </div>
+
+                    <div class="hidden w-full items-center justify-between gap-4 px-5 py-4 lg:flex lg:justify-end lg:px-0 lg:shadow-none">
+                        <div class="2xsm:gap-3 flex items-center gap-2">
+                            <!-- Dark Mode Toggler -->
+                            <button
+                                class="hover:text-dark-900 relative flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+                                @@click.prevent="darkMode = !darkMode">
+                                <svg class="hidden dark:block" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99998 1.5415C10.4142 1.5415 10.75 1.87729 10.75 2.2915V3.5415C10.75 3.95572 10.4142 4.2915 9.99998 4.2915C9.58577 4.2915 9.24998 3.95572 9.24998 3.5415V2.2915C9.24998 1.87729 9.58577 1.5415 9.99998 1.5415ZM10.0009 6.79327C8.22978 6.79327 6.79402 8.22904 6.79402 10.0001C6.79402 11.7712 8.22978 13.207 10.0009 13.207C11.772 13.207 13.2078 11.7712 13.2078 10.0001C13.2078 8.22904 11.772 6.79327 10.0009 6.79327ZM5.29402 10.0001C5.29402 7.40061 7.40135 5.29327 10.0009 5.29327C12.6004 5.29327 14.7078 7.40061 14.7078 10.0001C14.7078 12.5997 12.6004 14.707 10.0009 14.707C7.40135 14.707 5.29402 12.5997 5.29402 10.0001Z" fill="currentColor" />
+                                </svg>
+                                <svg class="dark:hidden" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17.4547 11.97L18.1799 12.1611C18.265 11.8383 18.1265 11.4982 17.8401 11.3266C17.5538 11.1551 17.1885 11.1934 16.944 11.4207L17.4547 11.97ZM8.0306 2.5459L8.57989 3.05657C8.80718 2.81209 8.84554 2.44682 8.67398 2.16046C8.50243 1.8741 8.16227 1.73559 7.83948 1.82066L8.0306 2.5459ZM12.9154 13.0035C9.64678 13.0035 6.99707 10.3538 6.99707 7.08524H5.49707C5.49707 11.1823 8.81835 14.5035 12.9154 14.5035V13.0035ZM16.944 11.4207C15.8869 12.4035 14.4721 13.0035 12.9154 13.0035V14.5035C14.8657 14.5035 16.6418 13.7499 17.9654 12.5193L16.944 11.4207ZM16.7295 11.7789C15.9437 14.7607 13.2277 16.9586 10.0003 16.9586V18.4586C13.9257 18.4586 17.2249 15.7853 18.1799 12.1611L16.7295 11.7789ZM10.0003 16.9586C6.15734 16.9586 3.04199 13.8433 3.04199 10.0003H1.54199C1.54199 14.6717 5.32892 18.4586 10.0003 18.4586V16.9586ZM3.04199 10.0003C3.04199 6.77289 5.23988 4.05695 8.22173 3.27114L7.83948 1.82066C4.21532 2.77574 1.54199 6.07486 1.54199 10.0003H3.04199ZM6.99707 7.08524C6.99707 5.52854 7.5971 4.11366 8.57989 3.05657L7.48132 2.03522C6.25073 3.35885 5.49707 5.13487 5.49707 7.08524H6.99707Z" fill="currentColor" />
+                                </svg>
+                            </button>
+
+                            <!-- User Area -->
+                            <div class="relative" x-data="{ dropdownOpen: false }" @@click.outside="dropdownOpen = false">
+                                <button @@click.prevent="dropdownOpen = !dropdownOpen"
+                                        class="flex items-center gap-3 text-sm font-medium text-gray-700 dark:text-gray-400">
+                                    <span class="hidden lg:block">Admin</span>
+                                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-white font-semibold">A</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header End -->
+
+            <!-- Main Content Start -->
+            <main>
+                <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div x-data x-init="showTempDataToast('success', '@TempData["Success"]')" x-cloak></div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div x-data x-init="showTempDataToast('error', '@TempData["Error"]')" x-cloak></div>
+                    }
+                    @RenderBody()
+                </div>
+            </main>
+            <!-- Main Content End -->
+        </div>
+        <!-- Content Area End -->
+    </div>
+    <!-- Page Wrapper End -->
+
+    <script src="~/js/bundle.js" asp-append-version="true"></script>
+    @Html.AntiForgeryToken()
+    <script src="~/js/admin-global.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>Alpine.start();</script>
+</body>
+</html>
